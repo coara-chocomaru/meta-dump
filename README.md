@@ -1,7 +1,5 @@
 # META Auto Dump
 
-MediaTek PreloaderからMETAモードへ移行し、METAのFileOperationを使ってeMMC全体（`/dev/block/mmcblk0`）をPCへ保存する専用ツールです。
-
 ## 実行方法
 
 ```bash
@@ -29,9 +27,8 @@ python mtk_meta_emmc_dump.py --self-test
 4. METAシリアルを開き、`TestAlive` で通信を確認します。
 5. `FileOperation` で `/dev/block/mmcblk0` を読み出し、IMGとして保存します。
 6. EOF・転送offsetを確認し、SHA-256を計算します。
+7. 端末のpolicyによってはダンプが許可されていない場合があります。
 
 ## 進捗と保存
-
-ダンプ中は進捗バー、受信量、転送速度、経過時間を表示します。端末からeMMC容量を取得できる場合は、パーセンテージと推定残り時間も表示します。容量を取得できない場合は、誤った％を表示せず受信量ベースで表示します。
-
+mmcblk0の全体サイズは取得出来なくてもそのまま進行します。
 転送中のデータは `mmcblk0.img.part` に保存されます。転送が正常に完了した場合だけ `mmcblk0.img` に確定し、途中で失敗した場合は `.part` を残します。
