@@ -23,7 +23,7 @@ python mtk_meta_emmc_dump.py --self-test
 
 1. PreloaderのUSBシリアル `0E8D:2000` を検出します。
 2. `READY` を確認し、`METAMETA` とV1/V2パラメータを所定の順序で送信します。
-3. `ATEMATEX` の受信後に `DISCONNECT` を送り、旧接続を閉じます。`OK\n` は必須とせず、同じUSBポート上で `0E8D:2007` が再列挙されたことを確認します。
+3. `ATEMATEX` の受信後に `DISCONNECT` を送り、旧接続を閉じます。 `0E8D:2007` が再列挙されたことを確認します。
 4. METAシリアルを開き、`TestAlive` で通信を確認します。
 5. `FileOperation` で `/dev/block/mmcblk0` を読み出し、IMGとして保存します。
 6. EOF・転送offsetを確認し、SHA-256を計算します。
