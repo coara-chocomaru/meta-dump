@@ -26,8 +26,7 @@ python mtk_meta_emmc_dump.py --self-test
 3. `ATEMATEX` の受信後に `DISCONNECT` を送り、旧接続を閉じます。 `0E8D:2007` が再列挙されたことを確認します。
 4. METAシリアルを開き、`TestAlive` で通信を確認します。
 5. `FileOperation` で `/dev/block/mmcblk0` を読み出し、IMGとして保存します。
-6. EOF・転送offsetを確認し、SHA-256を計算します。
-7. 端末のpolicyによってはダンプが許可されていない場合があります。
+6. 端末のpolicyによってはダンプが許可されていない場合があります。
 
 ## 進捗と保存
 mmcblk0の全体サイズは取得出来なくてもそのまま進行します。
