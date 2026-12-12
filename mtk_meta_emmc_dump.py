@@ -402,7 +402,7 @@ def request_meta(link: SerialPort, response_timeout: float):
         channel.send(DISCONNECT, "META disconnect handshake")
     except TransportError as exc:
         print("[HANDOFF] DISCONNECT送信中にPreloader接続が切り替わりました: %s" % exc)
-    print("[HANDOFF] OK\\n応答は必須条件にせず、USB PID 2007の再列挙で移行を判定します")
+    print("[HANDOFF] USB PID 2007の再列挙で移行を判定します")
 
 
 def serial_ports(vid: int, pid: int):
