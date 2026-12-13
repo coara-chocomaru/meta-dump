@@ -22,7 +22,6 @@ META_ACK_1 = b"ATEM0001"
 META_ACK_2 = b"ATEM0002"
 META_READY = b"ATEMATEX"
 META_FORBIDDEN = b"METAFORB"
-META_SLA = b"METASLA"
 AT_UNKNOWN = b"AT+UNKONWN"
 META_PARAMETER_V1 = bytes.fromhex("040000000100000003000000")
 META_PARAMETER_V2 = bytes.fromhex("06000000010000000300000001000000")
@@ -62,10 +61,6 @@ class ProtocolError(ToolError):
 
 
 class DeviceRejected(ToolError):
-    pass
-
-
-class AuthenticationRequired(ToolError):
     pass
 
 
@@ -371,12 +366,10 @@ class PreloaderChannel:
                     raise ProtocolError("Preloader受信バッファが上限を超えました")
 
     def wait_preloader_reply(self, accepted: Sequence[bytes], timeout: float, label: str) -> bytes:
-        tokens = tuple(accepted) + (META_FORBIDDEN, META_SLA, AT_UNKNOWN)
+        tokens = tuple(accepted) + (META_FORBIDDEN, AT_UNKNOWN)
         response = self.wait_any(tokens, timeout, label)
         if response == META_FORBIDDEN:
             raise DeviceRejected("PreloaderがMETAFORBを返しました。META移行は拒否されています")
-        if response == META_SLA:
-            raise AuthenticationRequired("PreloaderがMETASLAを返しました。認証処理は実装していないため停止します")
         if response == AT_UNKNOWN:
             raise DeviceRejected("PreloaderがAT+UNKONWNを返しました。META要求が認識されていません")
         return response
